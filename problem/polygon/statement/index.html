@@ -1471,6 +1471,72 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      题解
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="题解">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      编写与预览
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#statementsftl_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      使用 statements.ftl 渲染
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      样式使用方法
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="样式使用方法">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-tutorial" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. 在 Tutorial 栏中编写正文
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. 配置与样式自定义
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1763,6 +1829,72 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      题解
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="题解">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      编写与预览
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#statementsftl_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      使用 statements.ftl 渲染
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      样式使用方法
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="样式使用方法">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-tutorial" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. 在 Tutorial 栏中编写正文
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. 配置与样式自定义
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1783,7 +1915,7 @@
 <p>本文记录 Polygon 题面（Statement）的编辑与渲染方式，重点是如何让题面支持中文，以及有关更高程度自定义题面的方法。</p>
 <h2 id="_1">新建题面</h2>
 <p>进入题目页，点击上方的 <code>Statement</code>，选择题面语言后点击 <code>Create</code>，就可以逐栏填写题面了：<code>Name</code> 是题目标题，<code>Legend</code> 是题目描述，<code>Input</code>、<code>Output</code> 分别是输入、输出格式，<code>Notes</code> 用于样例说明等补充内容，此外还有 <code>Scoring</code>、<code>Interaction</code> 等栏目。各栏内容都按 LaTeX 语法书写，点击 <code>In HTML</code> 和 <code>In PDF</code> 可以用 HTML 和 PDF 预览题面。</p>
-<p>中文题面选择 <code>Chinese</code> 即可。如果之后还打算把题目导入 Codeforces，建议同时保留一份英文题面（实际上，你可以在英文题面里写中文，在 Codeforces 上是可以渲染的）。</p>
+<p>中文题面选择 <code>Chinese</code> 即可。如果之后还打算把题目导入 Codeforces，建议同时保留一份英文题面，因为导入 Mashup/Gym 时默认展示英文题面（实际上，你可以在英文题面里写中文，在 Codeforces 上是可以渲染的）。</p>
 <h3 id="_2">图片</h3>
 <p>题面里要插图时，把图片传到<strong>题目 Statements 页面底部的 <code>Statement Resource Files</code></strong>（不是 <code>Files</code> 页面里的 <code>Resource Files</code>，那里放的是 <code>problem.tex</code>、<code>olymp.sty</code> 这类构建资源）。上传后，在 <code>problem.tex</code> 里直接按文件名引用即可。</p>
 <h2 id="_3">渲染题面</h2>
@@ -2387,8 +2519,7 @@
 <span class="normal">121</span>
 <span class="normal">122</span>
 <span class="normal">123</span>
-<span class="normal">124</span>
-<span class="normal">125</span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-3-1"><span class="k">\documentclass</span><span class="na">[12pt,a4paper,oneside]</span><span class="nb">{</span>ctexart<span class="nb">}</span>
+<span class="normal">124</span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-3-1"><span class="k">\documentclass</span><span class="na">[12pt,a4paper,oneside,UTF8,fontset=fandol]</span><span class="nb">{</span>ctexart<span class="nb">}</span>
 </span><span id="__span-3-2"><span class="k">\usepackage</span><span class="nb">{</span>olymp<span class="nb">}</span>
 </span><span id="__span-3-3"><span class="k">\usepackage</span><span class="nb">{</span>olymp-comm<span class="nb">}</span>
 </span><span id="__span-3-4"><span class="k">\usepackage</span><span class="nb">{</span>olymp-zh<span class="nb">}</span>
@@ -2407,112 +2538,111 @@
 </span><span id="__span-3-17"><span class="k">\usepackage</span><span class="nb">{</span>longtable,array<span class="nb">}</span>
 </span><span id="__span-3-18"><span class="k">\usepackage</span><span class="nb">{</span>calc<span class="nb">}</span>
 </span><span id="__span-3-19"><span class="k">\usepackage</span><span class="nb">{</span>url<span class="nb">}</span>
-</span><span id="__span-3-20"><span class="k">\usepackage</span><span class="na">[UTF8,fontset=fandol]</span><span class="nb">{</span>ctex<span class="nb">}</span>
-</span><span id="__span-3-21"><span class="k">\DeclareTextFontCommand</span><span class="nb">{</span><span class="k">\textbf</span><span class="nb">}{</span><span class="k">\bfseries\heiti</span><span class="nb">}</span>
-</span><span id="__span-3-22"><span class="k">\setlength</span><span class="nb">{</span><span class="k">\parindent</span><span class="nb">}{</span>2em<span class="nb">}</span>
-</span><span id="__span-3-23"><span class="k">\usepackage</span><span class="nb">{</span>etoolbox<span class="nb">}</span>
-</span><span id="__span-3-24">
-</span><span id="__span-3-25"><span class="k">\def\NoInputFileName</span><span class="nb">{}</span>
-</span><span id="__span-3-26"><span class="k">\def\NoOutputFileName</span><span class="nb">{}</span>
-</span><span id="__span-3-27"><span class="c">% \def\NoTimeLimit{}</span>
-</span><span id="__span-3-28"><span class="c">% \def\NoMemoryLimit{}</span>
-</span><span id="__span-3-29">
-</span><span id="__span-3-30"><span class="k">\newcounter</span><span class="nb">{</span>probcount<span class="nb">}</span>
-</span><span id="__span-3-31"><span class="k">\renewcommand</span><span class="nb">{</span><span class="k">\theprobcount</span><span class="nb">}{</span><span class="k">\Alph</span><span class="nb">{</span>probcount<span class="nb">}}</span>
-</span><span id="__span-3-32"><span class="k">\def\probtablecontent</span><span class="nb">{}</span>
-</span><span id="__span-3-33">
-</span><span id="__span-3-34"><span class="k">\newcommand</span><span class="nb">{</span><span class="k">\addprobtotable</span><span class="nb">}</span>[2]<span class="nb">{</span><span class="k">\gappto\probtablecontent</span><span class="nb">{</span>#1 <span class="nb">&amp;</span> #2 <span class="k">\\</span><span class="nb">}}</span>
-</span><span id="__span-3-35">
-</span><span id="__span-3-36"><span class="k">\makeatletter</span>
-</span><span id="__span-3-37"><span class="k">\newcommand</span><span class="nb">{</span><span class="k">\problemtitle</span><span class="nb">}</span>[1]<span class="nb">{</span><span class="c">%</span>
-</span><span id="__span-3-38">    <span class="k">\stepcounter</span><span class="nb">{</span>probcount<span class="nb">}</span><span class="c">%</span>
-</span><span id="__span-3-39">    <span class="k">\protected@write\@auxout</span><span class="nb">{}{</span><span class="k">\string\addprobtotable</span><span class="nb">{</span><span class="k">\theprobcount</span><span class="nb">}{</span>#1<span class="nb">}}</span><span class="c">%</span>
-</span><span id="__span-3-40"><span class="nb">}</span>
-</span><span id="__span-3-41"><span class="k">\AtEndDocument</span><span class="nb">{</span>
-</span><span id="__span-3-42">    <span class="k">\immediate\write\@auxout</span><span class="nb">{</span><span class="k">\string\gdef\string\TotalProblemCount</span><span class="nb">{</span><span class="k">\arabic</span><span class="nb">{</span>probcount<span class="nb">}}}</span>
-</span><span id="__span-3-43"><span class="nb">}</span>
-</span><span id="__span-3-44"><span class="k">\makeatother</span>
-</span><span id="__span-3-45">
-</span><span id="__span-3-46"><span class="k">\newcommand</span><span class="nb">{</span><span class="k">\makeproblemtable</span><span class="nb">}{</span><span class="c">%</span>
-</span><span id="__span-3-47"><span class="c">%  \begin{figure}[b!]</span>
-</span><span id="__span-3-48">    <span class="k">\begin</span><span class="nb">{</span>center<span class="nb">}</span>
-</span><span id="__span-3-49">        <span class="nb">{</span><span class="k">\heiti</span> 试题列表<span class="nb">}</span>
-</span><span id="__span-3-50">        <span class="k">\vspace</span><span class="nb">{</span>0.5em<span class="nb">}</span>
-</span><span id="__span-3-51">
-</span><span id="__span-3-52">        <span class="nb">{</span><span class="k">\small</span>
-</span><span id="__span-3-53">        <span class="k">\begin</span><span class="nb">{</span>tabular<span class="nb">}{</span>|p<span class="nb">{</span>1cm<span class="nb">}</span>&lt;<span class="nb">{</span><span class="k">\centering</span><span class="nb">}</span>|p<span class="nb">{</span>6cm<span class="nb">}</span>&lt;<span class="nb">{</span><span class="k">\centering</span><span class="nb">}</span>|<span class="nb">}</span>
-</span><span id="__span-3-54">            <span class="k">\hline</span>
-</span><span id="__span-3-55">            <span class="k">\probtablecontent</span>
-</span><span id="__span-3-56">            <span class="k">\hline</span>
-</span><span id="__span-3-57">        <span class="k">\end</span><span class="nb">{</span>tabular<span class="nb">}}</span>
-</span><span id="__span-3-58">        <span class="k">\vspace</span><span class="nb">{</span>2em<span class="nb">}</span>
-</span><span id="__span-3-59">
-</span><span id="__span-3-60">        <span class="nb">{</span><span class="k">\footnotesize</span> 本试题册共 <span class="k">\ifdefined\TotalProblemCount</span> <span class="k">\TotalProblemCount</span> <span class="k">\else</span> ? <span class="k">\fi</span> <span class="k">\</span> 题，<span class="k">\pageref</span><span class="nb">{</span>LastPage<span class="nb">}</span> 页。<span class="nb">}</span>
-</span><span id="__span-3-61">
-</span><span id="__span-3-62">        <span class="nb">{</span><span class="k">\footnotesize</span> 如果您的试题册缺少页面，请立即通知志愿者。<span class="nb">}</span>
-</span><span id="__span-3-63">    <span class="k">\end</span><span class="nb">{</span>center<span class="nb">}</span>
-</span><span id="__span-3-64"><span class="c">%  \end{figure}</span>
-</span><span id="__span-3-65"><span class="nb">}</span>
-</span><span id="__span-3-66">
-</span><span id="__span-3-67"><span class="k">\makeatletter</span>
-</span><span id="__span-3-68"><span class="k">\let\origproblem\problem</span>
-</span><span id="__span-3-69"><span class="k">\let\origendproblem\endproblem</span>
-</span><span id="__span-3-70"><span class="k">\renewenvironment</span><span class="nb">{</span>problem<span class="nb">}</span>[5]<span class="nb">{</span><span class="c">%</span>
-</span><span id="__span-3-71"><span class="k">\problemtitle</span><span class="nb">{</span>#1<span class="nb">}</span><span class="c">%</span>
-</span><span id="__span-3-72"><span class="k">\origproblem</span><span class="nb">{</span>#1<span class="nb">}{</span>#2<span class="nb">}{</span>#3<span class="nb">}{</span>#4<span class="nb">}{</span>#5<span class="nb">}</span><span class="c">%</span>
-</span><span id="__span-3-73"><span class="nb">}{</span><span class="c">%</span>
-</span><span id="__span-3-74"><span class="k">\origendproblem</span>
-</span><span id="__span-3-75"><span class="nb">}</span>
-</span><span id="__span-3-76"><span class="k">\makeatother</span>
-</span><span id="__span-3-77">
-</span><span id="__span-3-78"><span class="k">\newif\ifmultistatements</span>
-</span><span id="__span-3-79">
-</span><span id="__span-3-80"><span class="k">\title</span><span class="nb">{</span><span class="k">\vspace</span><span class="nb">{</span>4cm<span class="nb">}</span> <span class="k">\heiti</span> <span class="s">$</span><span class="nb">{contest.name</span><span class="o">!</span><span class="nb">} </span><span class="nv">\\</span><span class="nb"> 试题册}</span>
-</span><span id="__span-3-81"><span class="nv">\author</span><span class="nb">{</span><span class="nv">\kaishu</span><span class="nb"> 出题人}</span>
-</span><span id="__span-3-82"><span class="nv">\date</span><span class="nb">{</span><span class="s">$</span><span class="nb">{</span>contest.date!<span class="nb">}}</span>
+</span><span id="__span-3-20"><span class="k">\DeclareTextFontCommand</span><span class="nb">{</span><span class="k">\textbf</span><span class="nb">}{</span><span class="k">\bfseries\heiti</span><span class="nb">}</span>
+</span><span id="__span-3-21"><span class="k">\setlength</span><span class="nb">{</span><span class="k">\parindent</span><span class="nb">}{</span>2em<span class="nb">}</span>
+</span><span id="__span-3-22"><span class="k">\usepackage</span><span class="nb">{</span>etoolbox<span class="nb">}</span>
+</span><span id="__span-3-23">
+</span><span id="__span-3-24"><span class="k">\def\NoInputFileName</span><span class="nb">{}</span>
+</span><span id="__span-3-25"><span class="k">\def\NoOutputFileName</span><span class="nb">{}</span>
+</span><span id="__span-3-26"><span class="c">% \def\NoTimeLimit{}</span>
+</span><span id="__span-3-27"><span class="c">% \def\NoMemoryLimit{}</span>
+</span><span id="__span-3-28">
+</span><span id="__span-3-29"><span class="k">\newcounter</span><span class="nb">{</span>probcount<span class="nb">}</span>
+</span><span id="__span-3-30"><span class="k">\renewcommand</span><span class="nb">{</span><span class="k">\theprobcount</span><span class="nb">}{</span><span class="k">\Alph</span><span class="nb">{</span>probcount<span class="nb">}}</span>
+</span><span id="__span-3-31"><span class="k">\def\probtablecontent</span><span class="nb">{}</span>
+</span><span id="__span-3-32">
+</span><span id="__span-3-33"><span class="k">\newcommand</span><span class="nb">{</span><span class="k">\addprobtotable</span><span class="nb">}</span>[2]<span class="nb">{</span><span class="k">\gappto\probtablecontent</span><span class="nb">{</span>#1 <span class="nb">&amp;</span> #2 <span class="k">\\</span><span class="nb">}}</span>
+</span><span id="__span-3-34">
+</span><span id="__span-3-35"><span class="k">\makeatletter</span>
+</span><span id="__span-3-36"><span class="k">\newcommand</span><span class="nb">{</span><span class="k">\problemtitle</span><span class="nb">}</span>[1]<span class="nb">{</span><span class="c">%</span>
+</span><span id="__span-3-37">    <span class="k">\stepcounter</span><span class="nb">{</span>probcount<span class="nb">}</span><span class="c">%</span>
+</span><span id="__span-3-38">    <span class="k">\protected@write\@auxout</span><span class="nb">{}{</span><span class="k">\string\addprobtotable</span><span class="nb">{</span><span class="k">\theprobcount</span><span class="nb">}{</span>#1<span class="nb">}}</span><span class="c">%</span>
+</span><span id="__span-3-39"><span class="nb">}</span>
+</span><span id="__span-3-40"><span class="k">\AtEndDocument</span><span class="nb">{</span>
+</span><span id="__span-3-41">    <span class="k">\immediate\write\@auxout</span><span class="nb">{</span><span class="k">\string\gdef\string\TotalProblemCount</span><span class="nb">{</span><span class="k">\arabic</span><span class="nb">{</span>probcount<span class="nb">}}}</span>
+</span><span id="__span-3-42"><span class="nb">}</span>
+</span><span id="__span-3-43"><span class="k">\makeatother</span>
+</span><span id="__span-3-44">
+</span><span id="__span-3-45"><span class="k">\newcommand</span><span class="nb">{</span><span class="k">\makeproblemtable</span><span class="nb">}{</span><span class="c">%</span>
+</span><span id="__span-3-46"><span class="c">%  \begin{figure}[b!]</span>
+</span><span id="__span-3-47">    <span class="k">\begin</span><span class="nb">{</span>center<span class="nb">}</span>
+</span><span id="__span-3-48">        <span class="nb">{</span><span class="k">\heiti</span> 试题列表<span class="nb">}</span>
+</span><span id="__span-3-49">        <span class="k">\vspace</span><span class="nb">{</span>0.5em<span class="nb">}</span>
+</span><span id="__span-3-50">
+</span><span id="__span-3-51">        <span class="nb">{</span><span class="k">\small</span>
+</span><span id="__span-3-52">        <span class="k">\begin</span><span class="nb">{</span>tabular<span class="nb">}{</span>|p<span class="nb">{</span>1cm<span class="nb">}</span>&lt;<span class="nb">{</span><span class="k">\centering</span><span class="nb">}</span>|p<span class="nb">{</span>6cm<span class="nb">}</span>&lt;<span class="nb">{</span><span class="k">\centering</span><span class="nb">}</span>|<span class="nb">}</span>
+</span><span id="__span-3-53">            <span class="k">\hline</span>
+</span><span id="__span-3-54">            <span class="k">\probtablecontent</span>
+</span><span id="__span-3-55">            <span class="k">\hline</span>
+</span><span id="__span-3-56">        <span class="k">\end</span><span class="nb">{</span>tabular<span class="nb">}}</span>
+</span><span id="__span-3-57">        <span class="k">\vspace</span><span class="nb">{</span>2em<span class="nb">}</span>
+</span><span id="__span-3-58">
+</span><span id="__span-3-59">        <span class="nb">{</span><span class="k">\footnotesize</span> 本试题册共 <span class="k">\ifdefined\TotalProblemCount</span> <span class="k">\TotalProblemCount</span> <span class="k">\else</span> ? <span class="k">\fi</span> <span class="k">\</span> 题，<span class="k">\pageref</span><span class="nb">{</span>LastPage<span class="nb">}</span> 页。<span class="nb">}</span>
+</span><span id="__span-3-60">
+</span><span id="__span-3-61">        <span class="nb">{</span><span class="k">\footnotesize</span> 如果您的试题册缺少页面，请立即通知志愿者。<span class="nb">}</span>
+</span><span id="__span-3-62">    <span class="k">\end</span><span class="nb">{</span>center<span class="nb">}</span>
+</span><span id="__span-3-63"><span class="c">%  \end{figure}</span>
+</span><span id="__span-3-64"><span class="nb">}</span>
+</span><span id="__span-3-65">
+</span><span id="__span-3-66"><span class="k">\makeatletter</span>
+</span><span id="__span-3-67"><span class="k">\let\origproblem\problem</span>
+</span><span id="__span-3-68"><span class="k">\let\origendproblem\endproblem</span>
+</span><span id="__span-3-69"><span class="k">\renewenvironment</span><span class="nb">{</span>problem<span class="nb">}</span>[5]<span class="nb">{</span><span class="c">%</span>
+</span><span id="__span-3-70"><span class="k">\problemtitle</span><span class="nb">{</span>#1<span class="nb">}</span><span class="c">%</span>
+</span><span id="__span-3-71"><span class="k">\origproblem</span><span class="nb">{</span>#1<span class="nb">}{</span>#2<span class="nb">}{</span>#3<span class="nb">}{</span>#4<span class="nb">}{</span>#5<span class="nb">}</span><span class="c">%</span>
+</span><span id="__span-3-72"><span class="nb">}{</span><span class="c">%</span>
+</span><span id="__span-3-73"><span class="k">\origendproblem</span>
+</span><span id="__span-3-74"><span class="nb">}</span>
+</span><span id="__span-3-75"><span class="k">\makeatother</span>
+</span><span id="__span-3-76">
+</span><span id="__span-3-77"><span class="k">\newif\ifmultistatements</span>
+</span><span id="__span-3-78">
+</span><span id="__span-3-79"><span class="k">\title</span><span class="nb">{</span><span class="k">\vspace</span><span class="nb">{</span>4cm<span class="nb">}</span> <span class="k">\heiti</span> <span class="s">$</span><span class="nb">{contest.name</span><span class="o">!</span><span class="nb">} </span><span class="nv">\\</span><span class="nb"> 试题册}</span>
+</span><span id="__span-3-80"><span class="nv">\author</span><span class="nb">{</span><span class="nv">\kaishu</span><span class="nb"> 出题人}</span>
+</span><span id="__span-3-81"><span class="nv">\date</span><span class="nb">{</span><span class="s">$</span><span class="nb">{</span>contest.date!<span class="nb">}}</span>
+</span><span id="__span-3-82">
 </span><span id="__span-3-83">
-</span><span id="__span-3-84">
-</span><span id="__span-3-85"><span class="k">\begin</span> <span class="nb">{</span>document<span class="nb">}</span>
-</span><span id="__span-3-86">
-</span><span id="__span-3-87">&lt;#list statements as statement&gt;
-</span><span id="__span-3-88">&lt;#if statement.path??&gt;
-</span><span id="__span-3-89"><span class="k">\multistatementstrue</span>
-</span><span id="__span-3-90">&lt;/#if&gt;
-</span><span id="__span-3-91">&lt;/#list&gt;
-</span><span id="__span-3-92">
-</span><span id="__span-3-93"><span class="k">\ifmultistatements</span>
-</span><span id="__span-3-94">
-</span><span id="__span-3-95"><span class="k">\maketitle</span>
-</span><span id="__span-3-96"><span class="k">\thispagestyle</span><span class="nb">{</span>empty<span class="nb">}</span>
-</span><span id="__span-3-97"><span class="k">\setcounter</span><span class="nb">{</span>page<span class="nb">}{</span>0<span class="nb">}</span>
-</span><span id="__span-3-98">
-</span><span id="__span-3-99"><span class="k">\makeproblemtable</span>
-</span><span id="__span-3-100">
-</span><span id="__span-3-101"><span class="k">\clearpage</span>
-</span><span id="__span-3-102">
-</span><span id="__span-3-103"><span class="k">\fi</span>
-</span><span id="__span-3-104">
-</span><span id="__span-3-105"><span class="k">\contest</span>
-</span><span id="__span-3-106"><span class="nb">{</span><span class="s">$</span><span class="nb">{contest.name</span><span class="o">!</span><span class="nb">}}</span><span class="c">%</span>
-</span><span id="__span-3-107"><span class="nb">{</span><span class="s">$</span><span class="nb">{</span>contest.location!<span class="nb">}}</span><span class="c">%</span>
-</span><span id="__span-3-108"><span class="nb">{</span><span class="s">$</span><span class="nb">{contest.date</span><span class="o">!</span><span class="nb">}}</span><span class="c">%</span>
-</span><span id="__span-3-109">
-</span><span id="__span-3-110"><span class="nv">\renewcommand</span><span class="nb">{</span><span class="nv">\thefootnote</span><span class="nb">}{</span><span class="nv">\fnsymbol</span><span class="nb">{footnote}}</span>
-</span><span id="__span-3-111"><span class="nv">\renewcommand</span><span class="nb">{</span><span class="nv">\thempfootnote</span><span class="nb">}{</span><span class="nv">\fnsymbol</span><span class="nb">{mpfootnote}}</span>
-</span><span id="__span-3-112">
-</span><span id="__span-3-113"><span class="nb">&lt;#list statements as statement&gt;</span>
-</span><span id="__span-3-114"><span class="nb">&lt;#if statement.path??&gt;</span>
-</span><span id="__span-3-115"><span class="nv">\graphicspath</span><span class="nb">{{</span><span class="s">$</span><span class="nb">{</span>statement.path<span class="nb">}}}</span>
-</span><span id="__span-3-116">&lt;#if statement.index??&gt;
-</span><span id="__span-3-117"><span class="k">\def\ProblemIndex</span><span class="nb">{</span><span class="s">$</span><span class="nb">{statement.index}}</span>
-</span><span id="__span-3-118"><span class="nb">&lt;</span><span class="o">/</span><span class="nb">#if&gt;</span>
-</span><span id="__span-3-119"><span class="nv">\import</span><span class="nb">{</span><span class="s">$</span><span class="nb">{</span>statement.path<span class="nb">}}{</span>./<span class="s">$</span><span class="nb">{statement.file}}</span>
-</span><span id="__span-3-120"><span class="nb">&lt;#else&gt;</span>
-</span><span id="__span-3-121"><span class="nv">\input</span><span class="nb"> </span><span class="s">$</span><span class="nb">{</span>statement.file<span class="nb">}</span>
-</span><span id="__span-3-122">&lt;/#if&gt;
-</span><span id="__span-3-123">&lt;/#list&gt;
-</span><span id="__span-3-124">
-</span><span id="__span-3-125"><span class="k">\end</span> <span class="nb">{</span>document<span class="nb">}</span>
+</span><span id="__span-3-84"><span class="k">\begin</span> <span class="nb">{</span>document<span class="nb">}</span>
+</span><span id="__span-3-85">
+</span><span id="__span-3-86">&lt;#list statements as statement&gt;
+</span><span id="__span-3-87">&lt;#if statement.path??&gt;
+</span><span id="__span-3-88"><span class="k">\multistatementstrue</span>
+</span><span id="__span-3-89">&lt;/#if&gt;
+</span><span id="__span-3-90">&lt;/#list&gt;
+</span><span id="__span-3-91">
+</span><span id="__span-3-92"><span class="k">\ifmultistatements</span>
+</span><span id="__span-3-93">
+</span><span id="__span-3-94"><span class="k">\maketitle</span>
+</span><span id="__span-3-95"><span class="k">\thispagestyle</span><span class="nb">{</span>empty<span class="nb">}</span>
+</span><span id="__span-3-96"><span class="k">\setcounter</span><span class="nb">{</span>page<span class="nb">}{</span>0<span class="nb">}</span>
+</span><span id="__span-3-97">
+</span><span id="__span-3-98"><span class="k">\makeproblemtable</span>
+</span><span id="__span-3-99">
+</span><span id="__span-3-100"><span class="k">\clearpage</span>
+</span><span id="__span-3-101">
+</span><span id="__span-3-102"><span class="k">\fi</span>
+</span><span id="__span-3-103">
+</span><span id="__span-3-104"><span class="k">\contest</span>
+</span><span id="__span-3-105"><span class="nb">{</span><span class="s">$</span><span class="nb">{contest.name</span><span class="o">!</span><span class="nb">}}</span><span class="c">%</span>
+</span><span id="__span-3-106"><span class="nb">{</span><span class="s">$</span><span class="nb">{</span>contest.location!<span class="nb">}}</span><span class="c">%</span>
+</span><span id="__span-3-107"><span class="nb">{</span><span class="s">$</span><span class="nb">{contest.date</span><span class="o">!</span><span class="nb">}}</span><span class="c">%</span>
+</span><span id="__span-3-108">
+</span><span id="__span-3-109"><span class="nv">\renewcommand</span><span class="nb">{</span><span class="nv">\thefootnote</span><span class="nb">}{</span><span class="nv">\fnsymbol</span><span class="nb">{footnote}}</span>
+</span><span id="__span-3-110"><span class="nv">\renewcommand</span><span class="nb">{</span><span class="nv">\thempfootnote</span><span class="nb">}{</span><span class="nv">\fnsymbol</span><span class="nb">{mpfootnote}}</span>
+</span><span id="__span-3-111">
+</span><span id="__span-3-112"><span class="nb">&lt;#list statements as statement&gt;</span>
+</span><span id="__span-3-113"><span class="nb">&lt;#if statement.path??&gt;</span>
+</span><span id="__span-3-114"><span class="nv">\graphicspath</span><span class="nb">{{</span><span class="s">$</span><span class="nb">{</span>statement.path<span class="nb">}}}</span>
+</span><span id="__span-3-115">&lt;#if statement.index??&gt;
+</span><span id="__span-3-116"><span class="k">\def\ProblemIndex</span><span class="nb">{</span><span class="s">$</span><span class="nb">{statement.index}}</span>
+</span><span id="__span-3-117"><span class="nb">&lt;</span><span class="o">/</span><span class="nb">#if&gt;</span>
+</span><span id="__span-3-118"><span class="nv">\import</span><span class="nb">{</span><span class="s">$</span><span class="nb">{</span>statement.path<span class="nb">}}{</span>./<span class="s">$</span><span class="nb">{statement.file}}</span>
+</span><span id="__span-3-119"><span class="nb">&lt;#else&gt;</span>
+</span><span id="__span-3-120"><span class="nv">\input</span><span class="nb"> </span><span class="s">$</span><span class="nb">{</span>statement.file<span class="nb">}</span>
+</span><span id="__span-3-121">&lt;/#if&gt;
+</span><span id="__span-3-122">&lt;/#list&gt;
+</span><span id="__span-3-123">
+</span><span id="__span-3-124"><span class="k">\end</span> <span class="nb">{</span>document<span class="nb">}</span>
 </span></code></pre></div></td></tr></table></div>
 </details>
 <p>下面按块解释这份模板。</p>
@@ -2562,6 +2692,635 @@
 <p>末尾的循环负责排版所有题目：<code>\graphicspath</code> 让图片能在题目目录下查找，<code>\def\ProblemIndex{...}</code> 指定这道题在比赛中的题号，再用 <code>\import</code> 导入对应题目的 <code>problem.tex</code>；单题构建时没有 <code>path</code>，直接 <code>\input</code>。其中 <code>\ProblemIndex</code> 需要 <code>olymp.sty</code> 支持才会生效（上游版本没有用它，部分修改版会用它代替自动编号）。</p>
 <p>因为试题列表、总题数和页码都依赖 <code>.aux</code>，第一次编译时它们还是空的或显示 <code>??</code>，需要再编译一次才能正确；Polygon 构建时会自动多跑一遍，本地手动构建时记得跑两遍。</p>
 <p>改完这些文件后，建议先在单题上构建一次 PDF，确认没有缺文件、字体和交叉引用的问题，再去构建整场比赛的题面。</p>
+<h2 id="_9">题解</h2>
+<h3 id="_10">编写与预览</h3>
+<p>题解的编写入口在题目的 <code>Tutorial</code> 文本框。与题面各栏一样，题解按 LaTeX 语法编写，且<strong>按语言独立存储</strong>；题解里需要插图时，直接把图片上传到同页面底部的 <code>Statement Resource Files</code>，与题面共用图片资源。</p>
+<p>写完保存后，可以直接在当前 <code>Statement</code> 页面预览单题题解：</p>
+<ul>
+<li>在 <code>Statement</code> 页面上方，点击 <strong>In HTML</strong> 或 <strong>In PDF</strong> 即可分别以 HTML 和 PDF 形式渲染当前题目的题解。</li>
+<li>调试排版时建议先用单题的 <strong>In PDF</strong> 按钮反复预览，确认公式、分页和图片都没有问题；如果只打算把题解发到 Codeforces 博客，则重点看 <strong>In HTML</strong> 的渲染效果（HTML 侧同样受限于内置命令子集）。</li>
+<li>需要汇总整场比赛的题解时，先在各题完成 <code>Commit Changes</code> 并在比赛页更新题目版本，再去比赛页面点击整场题解的预览按钮（<code>Preview Tutorial as PDF</code> / <code>Preview Tutorial as HTML</code>）一键构建即可。</li>
+</ul>
+<h3 id="statementsftl_1">使用 statements.ftl 渲染</h3>
+<p>单题题解 PDF 的渲染由 <code>statements.ftl</code> 负责。如果希望将题解排成适合赛后讲题的 Beamer 幻灯片，可以直接使用下面这份模板：</p>
+<details class="note">
+<summary>Beamer 风格的 statements.ftl（单题预览）</summary>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">  1</span>
+<span class="normal">  2</span>
+<span class="normal">  3</span>
+<span class="normal">  4</span>
+<span class="normal">  5</span>
+<span class="normal">  6</span>
+<span class="normal">  7</span>
+<span class="normal">  8</span>
+<span class="normal">  9</span>
+<span class="normal"> 10</span>
+<span class="normal"> 11</span>
+<span class="normal"> 12</span>
+<span class="normal"> 13</span>
+<span class="normal"> 14</span>
+<span class="normal"> 15</span>
+<span class="normal"> 16</span>
+<span class="normal"> 17</span>
+<span class="normal"> 18</span>
+<span class="normal"> 19</span>
+<span class="normal"> 20</span>
+<span class="normal"> 21</span>
+<span class="normal"> 22</span>
+<span class="normal"> 23</span>
+<span class="normal"> 24</span>
+<span class="normal"> 25</span>
+<span class="normal"> 26</span>
+<span class="normal"> 27</span>
+<span class="normal"> 28</span>
+<span class="normal"> 29</span>
+<span class="normal"> 30</span>
+<span class="normal"> 31</span>
+<span class="normal"> 32</span>
+<span class="normal"> 33</span>
+<span class="normal"> 34</span>
+<span class="normal"> 35</span>
+<span class="normal"> 36</span>
+<span class="normal"> 37</span>
+<span class="normal"> 38</span>
+<span class="normal"> 39</span>
+<span class="normal"> 40</span>
+<span class="normal"> 41</span>
+<span class="normal"> 42</span>
+<span class="normal"> 43</span>
+<span class="normal"> 44</span>
+<span class="normal"> 45</span>
+<span class="normal"> 46</span>
+<span class="normal"> 47</span>
+<span class="normal"> 48</span>
+<span class="normal"> 49</span>
+<span class="normal"> 50</span>
+<span class="normal"> 51</span>
+<span class="normal"> 52</span>
+<span class="normal"> 53</span>
+<span class="normal"> 54</span>
+<span class="normal"> 55</span>
+<span class="normal"> 56</span>
+<span class="normal"> 57</span>
+<span class="normal"> 58</span>
+<span class="normal"> 59</span>
+<span class="normal"> 60</span>
+<span class="normal"> 61</span>
+<span class="normal"> 62</span>
+<span class="normal"> 63</span>
+<span class="normal"> 64</span>
+<span class="normal"> 65</span>
+<span class="normal"> 66</span>
+<span class="normal"> 67</span>
+<span class="normal"> 68</span>
+<span class="normal"> 69</span>
+<span class="normal"> 70</span>
+<span class="normal"> 71</span>
+<span class="normal"> 72</span>
+<span class="normal"> 73</span>
+<span class="normal"> 74</span>
+<span class="normal"> 75</span>
+<span class="normal"> 76</span>
+<span class="normal"> 77</span>
+<span class="normal"> 78</span>
+<span class="normal"> 79</span>
+<span class="normal"> 80</span>
+<span class="normal"> 81</span>
+<span class="normal"> 82</span>
+<span class="normal"> 83</span>
+<span class="normal"> 84</span>
+<span class="normal"> 85</span>
+<span class="normal"> 86</span>
+<span class="normal"> 87</span>
+<span class="normal"> 88</span>
+<span class="normal"> 89</span>
+<span class="normal"> 90</span>
+<span class="normal"> 91</span>
+<span class="normal"> 92</span>
+<span class="normal"> 93</span>
+<span class="normal"> 94</span>
+<span class="normal"> 95</span>
+<span class="normal"> 96</span>
+<span class="normal"> 97</span>
+<span class="normal"> 98</span>
+<span class="normal"> 99</span>
+<span class="normal">100</span>
+<span class="normal">101</span>
+<span class="normal">102</span>
+<span class="normal">103</span>
+<span class="normal">104</span>
+<span class="normal">105</span>
+<span class="normal">106</span>
+<span class="normal">107</span>
+<span class="normal">108</span>
+<span class="normal">109</span>
+<span class="normal">110</span>
+<span class="normal">111</span>
+<span class="normal">112</span>
+<span class="normal">113</span>
+<span class="normal">114</span>
+<span class="normal">115</span>
+<span class="normal">116</span>
+<span class="normal">117</span>
+<span class="normal">118</span>
+<span class="normal">119</span>
+<span class="normal">120</span>
+<span class="normal">121</span>
+<span class="normal">122</span>
+<span class="normal">123</span>
+<span class="normal">124</span>
+<span class="normal">125</span>
+<span class="normal">126</span>
+<span class="normal">127</span>
+<span class="normal">128</span>
+<span class="normal">129</span>
+<span class="normal">130</span>
+<span class="normal">131</span>
+<span class="normal">132</span>
+<span class="normal">133</span>
+<span class="normal">134</span>
+<span class="normal">135</span>
+<span class="normal">136</span>
+<span class="normal">137</span>
+<span class="normal">138</span>
+<span class="normal">139</span>
+<span class="normal">140</span>
+<span class="normal">141</span>
+<span class="normal">142</span>
+<span class="normal">143</span>
+<span class="normal">144</span>
+<span class="normal">145</span>
+<span class="normal">146</span>
+<span class="normal">147</span>
+<span class="normal">148</span>
+<span class="normal">149</span>
+<span class="normal">150</span>
+<span class="normal">151</span>
+<span class="normal">152</span>
+<span class="normal">153</span>
+<span class="normal">154</span>
+<span class="normal">155</span>
+<span class="normal">156</span>
+<span class="normal">157</span>
+<span class="normal">158</span>
+<span class="normal">159</span>
+<span class="normal">160</span>
+<span class="normal">161</span>
+<span class="normal">162</span>
+<span class="normal">163</span>
+<span class="normal">164</span>
+<span class="normal">165</span>
+<span class="normal">166</span>
+<span class="normal">167</span>
+<span class="normal">168</span>
+<span class="normal">169</span>
+<span class="normal">170</span>
+<span class="normal">171</span>
+<span class="normal">172</span>
+<span class="normal">173</span>
+<span class="normal">174</span>
+<span class="normal">175</span>
+<span class="normal">176</span>
+<span class="normal">177</span>
+<span class="normal">178</span>
+<span class="normal">179</span>
+<span class="normal">180</span>
+<span class="normal">181</span>
+<span class="normal">182</span>
+<span class="normal">183</span>
+<span class="normal">184</span>
+<span class="normal">185</span>
+<span class="normal">186</span>
+<span class="normal">187</span>
+<span class="normal">188</span>
+<span class="normal">189</span>
+<span class="normal">190</span>
+<span class="normal">191</span>
+<span class="normal">192</span>
+<span class="normal">193</span>
+<span class="normal">194</span>
+<span class="normal">195</span>
+<span class="normal">196</span>
+<span class="normal">197</span>
+<span class="normal">198</span>
+<span class="normal">199</span>
+<span class="normal">200</span>
+<span class="normal">201</span>
+<span class="normal">202</span>
+<span class="normal">203</span>
+<span class="normal">204</span>
+<span class="normal">205</span>
+<span class="normal">206</span>
+<span class="normal">207</span>
+<span class="normal">208</span>
+<span class="normal">209</span>
+<span class="normal">210</span>
+<span class="normal">211</span>
+<span class="normal">212</span>
+<span class="normal">213</span>
+<span class="normal">214</span>
+<span class="normal">215</span>
+<span class="normal">216</span>
+<span class="normal">217</span>
+<span class="normal">218</span>
+<span class="normal">219</span>
+<span class="normal">220</span>
+<span class="normal">221</span>
+<span class="normal">222</span>
+<span class="normal">223</span>
+<span class="normal">224</span>
+<span class="normal">225</span>
+<span class="normal">226</span>
+<span class="normal">227</span>
+<span class="normal">228</span>
+<span class="normal">229</span>
+<span class="normal">230</span>
+<span class="normal">231</span>
+<span class="normal">232</span>
+<span class="normal">233</span>
+<span class="normal">234</span>
+<span class="normal">235</span>
+<span class="normal">236</span>
+<span class="normal">237</span>
+<span class="normal">238</span>
+<span class="normal">239</span>
+<span class="normal">240</span>
+<span class="normal">241</span>
+<span class="normal">242</span>
+<span class="normal">243</span>
+<span class="normal">244</span>
+<span class="normal">245</span>
+<span class="normal">246</span>
+<span class="normal">247</span>
+<span class="normal">248</span>
+<span class="normal">249</span>
+<span class="normal">250</span>
+<span class="normal">251</span>
+<span class="normal">252</span>
+<span class="normal">253</span>
+<span class="normal">254</span>
+<span class="normal">255</span>
+<span class="normal">256</span>
+<span class="normal">257</span>
+<span class="normal">258</span>
+<span class="normal">259</span>
+<span class="normal">260</span>
+<span class="normal">261</span>
+<span class="normal">262</span>
+<span class="normal">263</span>
+<span class="normal">264</span>
+<span class="normal">265</span>
+<span class="normal">266</span>
+<span class="normal">267</span>
+<span class="normal">268</span>
+<span class="normal">269</span>
+<span class="normal">270</span>
+<span class="normal">271</span>
+<span class="normal">272</span>
+<span class="normal">273</span>
+<span class="normal">274</span>
+<span class="normal">275</span>
+<span class="normal">276</span>
+<span class="normal">277</span>
+<span class="normal">278</span>
+<span class="normal">279</span>
+<span class="normal">280</span>
+<span class="normal">281</span>
+<span class="normal">282</span>
+<span class="normal">283</span>
+<span class="normal">284</span>
+<span class="normal">285</span>
+<span class="normal">286</span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-6-1">&lt;#-- =====================================================================
+</span><span id="__span-6-2">    1. 模板配置（单题预览）
+</span><span id="__span-6-3">    ===================================================================== --&gt;
+</span><span id="__span-6-4">
+</span><span id="__span-6-5">&lt;#-- 是否在标题里显示罗马页码：
+</span><span id="__span-6-6">    true  -&gt; &quot;A. 题目名 I&quot;
+</span><span id="__span-6-7">    false -&gt; &quot;A. 题目名&quot; --&gt;
+</span><span id="__span-6-8">&lt;#assign showTutorialPage = false&gt;
+</span><span id="__span-6-9">
+</span><span id="__span-6-10">&lt;#-- 题目标题：优先取 Polygon 传入的 problem.name --&gt;
+</span><span id="__span-6-11">&lt;#assign previewTitle = &quot;题目&quot;&gt;
+</span><span id="__span-6-12">&lt;#if problem?? <span class="nb">&amp;&amp;</span> problem.name??&gt;
+</span><span id="__span-6-13">&lt;#assign previewTitle = problem.name&gt;
+</span><span id="__span-6-14">&lt;/#if&gt;
+</span><span id="__span-6-15">
+</span><span id="__span-6-16">
+</span><span id="__span-6-17"><span class="c">% =====================================================================</span>
+</span><span id="__span-6-18"><span class="c">%  2. 文档类与编译驱动</span>
+</span><span id="__span-6-19"><span class="c">% =====================================================================</span>
+</span><span id="__span-6-20">
+</span><span id="__span-6-21"><span class="c">% Polygon 用 latex -&gt; dvipdfmx；同时兼容直接 PDF 与 XeLaTeX。</span>
+</span><span id="__span-6-22"><span class="k">\RequirePackage</span><span class="nb">{</span>iftex<span class="nb">}</span>
+</span><span id="__span-6-23"><span class="k">\ifPDFTeX</span>
+</span><span id="__span-6-24"><span class="k">\ifnum\pdfoutput</span>=0
+</span><span id="__span-6-25">    <span class="k">\def\pgfsysdriver</span><span class="nb">{</span>pgfsys-dvipdfmx.def<span class="nb">}</span>
+</span><span id="__span-6-26">    <span class="k">\PassOptionsToClass</span><span class="nb">{</span>dvipdfmx<span class="nb">}{</span>beamer<span class="nb">}</span>
+</span><span id="__span-6-27">    <span class="k">\PassOptionsToPackage</span><span class="nb">{</span>dvipdfmx<span class="nb">}{</span>graphicx<span class="nb">}</span>
+</span><span id="__span-6-28">    <span class="k">\PassOptionsToPackage</span><span class="nb">{</span>dvipdfmx<span class="nb">}{</span>xcolor<span class="nb">}</span>
+</span><span id="__span-6-29">    <span class="k">\PassOptionsToPackage</span><span class="nb">{</span>dvipdfmx<span class="nb">}{</span>hyperref<span class="nb">}</span>
+</span><span id="__span-6-30"><span class="k">\fi</span>
+</span><span id="__span-6-31"><span class="k">\fi</span>
+</span><span id="__span-6-32">
+</span><span id="__span-6-33"><span class="k">\documentclass</span><span class="na">[11pt,aspectratio=43]</span><span class="nb">{</span>beamer<span class="nb">}</span>
+</span><span id="__span-6-34">
+</span><span id="__span-6-35"><span class="c">% 数学用衬线字体，正文保持 beamer 的无衬线风格</span>
+</span><span id="__span-6-36"><span class="k">\usefonttheme</span><span class="na">[onlymath]</span><span class="nb">{</span>serif<span class="nb">}</span>
+</span><span id="__span-6-37">
+</span><span id="__span-6-38">
+</span><span id="__span-6-39"><span class="c">% =====================================================================</span>
+</span><span id="__span-6-40"><span class="c">%  3. 宏包</span>
+</span><span id="__span-6-41"><span class="c">% =====================================================================</span>
+</span><span id="__span-6-42">
+</span><span id="__span-6-43"><span class="k">\usepackage</span><span class="na">[UTF8,fontset=fandol]</span><span class="nb">{</span>ctex<span class="nb">}</span>
+</span><span id="__span-6-44"><span class="k">\usepackage</span><span class="nb">{</span>etoolbox<span class="nb">}</span>
+</span><span id="__span-6-45"><span class="k">\usepackage</span><span class="nb">{</span>amsmath<span class="nb">}</span>
+</span><span id="__span-6-46"><span class="k">\usepackage</span><span class="nb">{</span>amssymb<span class="nb">}</span>
+</span><span id="__span-6-47"><span class="k">\usepackage</span><span class="nb">{</span>graphicx<span class="nb">}</span>
+</span><span id="__span-6-48"><span class="k">\usepackage</span><span class="nb">{</span>booktabs<span class="nb">}</span>
+</span><span id="__span-6-49"><span class="k">\usepackage</span><span class="nb">{</span>array<span class="nb">}</span>
+</span><span id="__span-6-50"><span class="k">\usepackage</span><span class="nb">{</span>multirow<span class="nb">}</span>
+</span><span id="__span-6-51"><span class="k">\usepackage</span><span class="nb">{</span>siunitx<span class="nb">}</span>
+</span><span id="__span-6-52"><span class="k">\usepackage</span><span class="na">[normalem]</span><span class="nb">{</span>ulem<span class="nb">}</span>
+</span><span id="__span-6-53"><span class="k">\usepackage</span><span class="nb">{</span>comment<span class="nb">}</span>
+</span><span id="__span-6-54"><span class="k">\usepackage</span><span class="nb">{</span>epigraph<span class="nb">}</span>
+</span><span id="__span-6-55"><span class="k">\usepackage</span><span class="nb">{</span>expdlist<span class="nb">}</span>
+</span><span id="__span-6-56"><span class="k">\usepackage</span><span class="nb">{</span>xparse<span class="nb">}</span>
+</span><span id="__span-6-57"><span class="k">\usepackage</span><span class="nb">{</span>import<span class="nb">}</span>
+</span><span id="__span-6-58">
+</span><span id="__span-6-59"><span class="k">\ifpdf</span>
+</span><span id="__span-6-60"><span class="k">\DeclareGraphicsRule</span><span class="nb">{</span>*<span class="nb">}{</span>mps<span class="nb">}{</span>*<span class="nb">}{}</span>
+</span><span id="__span-6-61"><span class="k">\fi</span>
+</span><span id="__span-6-62">
+</span><span id="__span-6-63">
+</span><span id="__span-6-64"><span class="c">% =====================================================================</span>
+</span><span id="__span-6-65"><span class="c">%  4. 主题与全局设置</span>
+</span><span id="__span-6-66"><span class="c">% =====================================================================</span>
+</span><span id="__span-6-67">
+</span><span id="__span-6-68"><span class="k">\usetheme</span><span class="nb">{</span>Madrid<span class="nb">}</span>
+</span><span id="__span-6-69">
+</span><span id="__span-6-70"><span class="c">% 隐藏右下角的导航按钮</span>
+</span><span id="__span-6-71"><span class="k">\setbeamertemplate</span><span class="nb">{</span>navigation symbols<span class="nb">}{}</span>
+</span><span id="__span-6-72">
+</span><span id="__span-6-73"><span class="c">% 页码由第 7 节的标题逻辑控制，关闭 beamer 自带的续页编号</span>
+</span><span id="__span-6-74"><span class="k">\setbeamertemplate</span><span class="nb">{</span>frametitle continuation<span class="nb">}{}</span>
+</span><span id="__span-6-75">
+</span><span id="__span-6-76">
+</span><span id="__span-6-77"><span class="c">% =====================================================================</span>
+</span><span id="__span-6-78"><span class="c">%  5. 颜色</span>
+</span><span id="__span-6-79"><span class="c">% =====================================================================</span>
+</span><span id="__span-6-80">
+</span><span id="__span-6-81"><span class="c">% --- 5.1 导航条高亮底色的默认值 ---</span>
+</span><span id="__span-6-82"><span class="k">\colorlet</span><span class="nb">{</span>tutorialnavhl<span class="nb">}{</span>white<span class="nb">}</span>
+</span><span id="__span-6-83">
+</span><span id="__span-6-84"><span class="c">% --- 5.2 颜色自定义（取消对应行注释即可）---</span>
+</span><span id="__span-6-85"><span class="c">% \setbeamercolor{structure}{fg=teal}</span>
+</span><span id="__span-6-86"><span class="c">% \setbeamercolor{frametitle}{fg=white,bg=teal}</span>
+</span><span id="__span-6-87"><span class="c">% \setbeamercolor{framesubtitle}{fg=white,bg=teal}</span>
+</span><span id="__span-6-88"><span class="c">% \setbeamercolor{section in head/foot}{fg=white,bg=black}</span>
+</span><span id="__span-6-89"><span class="c">% \colorlet{tutorialnavhl}{yellow}</span>
+</span><span id="__span-6-90"><span class="c">% \setbeamercolor{author in head/foot}{fg=white,bg=teal}</span>
+</span><span id="__span-6-91"><span class="c">% \setbeamercolor{title in head/foot}{fg=white,bg=teal}</span>
+</span><span id="__span-6-92"><span class="c">% \setbeamercolor{date in head/foot}{fg=white,bg=teal}</span>
+</span><span id="__span-6-93"><span class="c">% \setbeamercolor{page number in head/foot}{fg=white}</span>
+</span><span id="__span-6-94"><span class="c">% \setbeamercolor{block title}{fg=white,bg=blue!50!black}</span>
+</span><span id="__span-6-95"><span class="c">% \setbeamercolor{block body}{fg=black,bg=blue!5}</span>
+</span><span id="__span-6-96"><span class="c">% \setbeamercolor{block title alerted}{fg=white,bg=red!50!black}</span>
+</span><span id="__span-6-97"><span class="c">% \setbeamercolor{block body alerted}{fg=black,bg=red!5}</span>
+</span><span id="__span-6-98"><span class="c">% \setbeamercolor{block title example}{fg=white,bg=green!40!black}</span>
+</span><span id="__span-6-99"><span class="c">% \setbeamercolor{block body example}{fg=black,bg=green!5}</span>
+</span><span id="__span-6-100">
+</span><span id="__span-6-101">
+</span><span id="__span-6-102"><span class="c">% =====================================================================</span>
+</span><span id="__span-6-103"><span class="c">%  6. 顶部题目导航条</span>
+</span><span id="__span-6-104"><span class="c">% =====================================================================</span>
+</span><span id="__span-6-105">
+</span><span id="__span-6-106"><span class="k">\def\TutorialCurrent</span><span class="nb">{</span>A<span class="nb">}</span>
+</span><span id="__span-6-107"><span class="k">\def\TutorialNavCount</span><span class="nb">{</span>1<span class="nb">}</span>
+</span><span id="__span-6-108"><span class="k">\def\TutorialNavWidth</span><span class="nb">{</span><span class="k">\dimexpr\paperwidth</span>/<span class="k">\TutorialNavCount\relax</span><span class="nb">}</span>
+</span><span id="__span-6-109">
+</span><span id="__span-6-110"><span class="k">\newcommand</span><span class="nb">{</span><span class="k">\tutorialnavitem</span><span class="nb">}</span>[1]<span class="nb">{</span><span class="c">%</span>
+</span><span id="__span-6-111"><span class="k">\def\TutorialItem</span><span class="nb">{</span>#1<span class="nb">}</span><span class="c">%</span>
+</span><span id="__span-6-112"><span class="k">\ifx\TutorialItem\TutorialCurrent</span>
+</span><span id="__span-6-113">    <span class="k">\begingroup</span>
+</span><span id="__span-6-114">    <span class="k">\usebeamercolor</span><span class="na">[fg]</span><span class="nb">{</span>structure<span class="nb">}</span><span class="c">%</span>
+</span><span id="__span-6-115">    <span class="k">\setlength</span><span class="nb">{</span><span class="k">\fboxsep</span><span class="nb">}{</span>0pt<span class="nb">}</span><span class="c">%</span>
+</span><span id="__span-6-116">    <span class="k">\colorbox</span><span class="nb">{</span>tutorialnavhl<span class="nb">}{</span><span class="c">%</span>
+</span><span id="__span-6-117">        <span class="k">\makebox</span><span class="na">[\TutorialNavWidth][c]</span><span class="nb">{</span><span class="c">%</span>
+</span><span id="__span-6-118">        <span class="k">\rule</span><span class="na">[-1.125ex]</span><span class="nb">{</span>0pt<span class="nb">}{</span>3.625ex<span class="nb">}</span><span class="c">%</span>
+</span><span id="__span-6-119">        <span class="k">\hyperlink</span><span class="nb">{</span>tut:#1<span class="nb">}{</span><span class="k">\textbf</span><span class="nb">{</span>#1<span class="nb">}}</span><span class="c">%</span>
+</span><span id="__span-6-120">        <span class="nb">}</span><span class="c">%</span>
+</span><span id="__span-6-121">    <span class="nb">}</span><span class="c">%</span>
+</span><span id="__span-6-122">    <span class="k">\endgroup</span>
+</span><span id="__span-6-123"><span class="k">\else</span>
+</span><span id="__span-6-124">    <span class="k">\makebox</span><span class="na">[\TutorialNavWidth][c]</span><span class="nb">{</span><span class="c">%</span>
+</span><span id="__span-6-125">    <span class="nb">{</span><span class="k">\usebeamercolor</span><span class="na">[fg]</span><span class="nb">{</span>section in head/foot<span class="nb">}</span><span class="k">\hyperlink</span><span class="nb">{</span>tut:#1<span class="nb">}{</span>#1<span class="nb">}}</span><span class="c">%</span>
+</span><span id="__span-6-126">    <span class="nb">}</span><span class="c">%</span>
+</span><span id="__span-6-127"><span class="k">\fi</span>
+</span><span id="__span-6-128"><span class="nb">}</span>
+</span><span id="__span-6-129">
+</span><span id="__span-6-130"><span class="k">\setbeamertemplate</span><span class="nb">{</span>headline<span class="nb">}{</span><span class="c">%</span>
+</span><span id="__span-6-131"><span class="k">\begin</span><span class="nb">{</span>beamercolorbox<span class="nb">}</span>[wd=<span class="k">\paperwidth</span>,ht=2.5ex,dp=1.125ex]<span class="nb">{</span>section in head/foot<span class="nb">}</span><span class="c">%</span>
+</span><span id="__span-6-132">    <span class="k">\usebeamerfont</span><span class="nb">{</span>section in head/foot<span class="nb">}</span><span class="c">%</span>
+</span><span id="__span-6-133">    <span class="k">\tutorialnavitem</span><span class="nb">{</span>A<span class="nb">}</span><span class="c">%</span>
+</span><span id="__span-6-134"><span class="k">\end</span><span class="nb">{</span>beamercolorbox<span class="nb">}</span><span class="c">%</span>
+</span><span id="__span-6-135"><span class="nb">}</span>
+</span><span id="__span-6-136">
+</span><span id="__span-6-137">
+</span><span id="__span-6-138"><span class="c">% =====================================================================</span>
+</span><span id="__span-6-139"><span class="c">%  7. 每题标题、罗马页码与导航锚点</span>
+</span><span id="__span-6-140"><span class="c">% =====================================================================</span>
+</span><span id="__span-6-141">
+</span><span id="__span-6-142"><span class="c">% 本题起始帧号，用于计算“本题内页码”</span>
+</span><span id="__span-6-143"><span class="k">\def\TutorialStartFrame</span><span class="nb">{</span>0<span class="nb">}</span>
+</span><span id="__span-6-144">
+</span><span id="__span-6-145"><span class="c">% 本题内的页码（罗马数字，从 I 开始）</span>
+</span><span id="__span-6-146"><span class="k">\newcounter</span><span class="nb">{</span>tutorialpage<span class="nb">}</span>
+</span><span id="__span-6-147"><span class="k">\newcommand</span><span class="nb">{</span><span class="k">\TutorialRomanPage</span><span class="nb">}{</span><span class="c">%</span>
+</span><span id="__span-6-148"><span class="k">\setcounter</span><span class="nb">{</span>tutorialpage<span class="nb">}{</span><span class="k">\numexpr\value</span><span class="nb">{</span>framenumber<span class="nb">}</span>-<span class="k">\TutorialStartFrame\relax</span><span class="nb">}</span><span class="c">%</span>
+</span><span id="__span-6-149"><span class="k">\Roman</span><span class="nb">{</span>tutorialpage<span class="nb">}}</span>
+</span><span id="__span-6-150">
+</span><span id="__span-6-151"><span class="c">% 默认帧标题：&quot;A. 题目名&quot;（showTutorialPage 为 true 时追加罗马页码）</span>
+</span><span id="__span-6-152">&lt;#if showTutorialPage&gt;
+</span><span id="__span-6-153"><span class="k">\newcommand</span><span class="nb">{</span><span class="k">\TutorialDefaultTitle</span><span class="nb">}{</span><span class="k">\TutorialPrefix\TutorialName\</span> <span class="k">\TutorialRomanPage</span><span class="nb">}</span>
+</span><span id="__span-6-154">&lt;#else&gt;
+</span><span id="__span-6-155"><span class="k">\newcommand</span><span class="nb">{</span><span class="k">\TutorialDefaultTitle</span><span class="nb">}{</span><span class="k">\TutorialPrefix\TutorialName</span><span class="nb">}</span>
+</span><span id="__span-6-156">&lt;/#if&gt;
+</span><span id="__span-6-157">
+</span><span id="__span-6-158"><span class="c">% 状态变量（\ProblemIndex 预留给 tutorial.tex 读取当前题号）</span>
+</span><span id="__span-6-159"><span class="k">\def\TutorialName</span><span class="nb">{}</span>
+</span><span id="__span-6-160"><span class="k">\def\TutorialPrefix</span><span class="nb">{}</span>
+</span><span id="__span-6-161"><span class="k">\def\ProblemIndex</span><span class="nb">{}</span>
+</span><span id="__span-6-162"><span class="k">\def\TutorialEmpty</span><span class="nb">{}</span>
+</span><span id="__span-6-163">
+</span><span id="__span-6-164"><span class="c">% 在本题第一页的帧内部打导航锚点，避免帧外 \hypertarget 异常</span>
+</span><span id="__span-6-165"><span class="k">\newif\ifTutorialNeedTarget</span>
+</span><span id="__span-6-166"><span class="k">\TutorialNeedTargetfalse</span>
+</span><span id="__span-6-167">
+</span><span id="__span-6-168"><span class="k">\addtobeamertemplate</span><span class="nb">{</span>frame begin<span class="nb">}{}{</span><span class="c">%</span>
+</span><span id="__span-6-169"><span class="k">\ifTutorialNeedTarget</span>
+</span><span id="__span-6-170">    <span class="k">\ifx\TutorialCurrent\TutorialEmpty\else</span>
+</span><span id="__span-6-171">    <span class="k">\only</span>&lt;1&gt;<span class="nb">{</span><span class="k">\hypertarget</span><span class="nb">{</span>tut:<span class="k">\TutorialCurrent</span><span class="nb">}{}}</span><span class="c">%</span>
+</span><span id="__span-6-172">    <span class="k">\fi</span>
+</span><span id="__span-6-173">    <span class="k">\global\TutorialNeedTargetfalse</span>
+</span><span id="__span-6-174"><span class="k">\fi</span>
+</span><span id="__span-6-175"><span class="c">% 兜底：无标题的 fragile 帧不会进入 \beamer@verbatim@frametitle，在此补齐默认标题</span>
+</span><span id="__span-6-176"><span class="k">\ifx\TutorialName\TutorialEmpty\else</span>
+</span><span id="__span-6-177">    <span class="k">\ifx\insertframetitle\@empty</span>
+</span><span id="__span-6-178">    <span class="k">\frametitle</span><span class="nb">{</span><span class="k">\TutorialDefaultTitle</span><span class="nb">}</span><span class="c">%</span>
+</span><span id="__span-6-179">    <span class="k">\fi</span>
+</span><span id="__span-6-180"><span class="k">\fi</span>
+</span><span id="__span-6-181"><span class="nb">}</span>
+</span><span id="__span-6-182">
+</span><span id="__span-6-183"><span class="c">% 根据 \begin{frame} 的可选参数设置帧标题：</span>
+</span><span id="__span-6-184"><span class="c">%   \begin{frame}          -&gt; 默认标题</span>
+</span><span id="__span-6-185"><span class="c">%   \begin{frame}{做法}    -&gt; 默认标题 --- 做法</span>
+</span><span id="__span-6-186"><span class="k">\newcommand</span><span class="nb">{</span><span class="k">\TutorialSetFrametitle</span><span class="nb">}</span>[1]<span class="nb">{</span><span class="c">%</span>
+</span><span id="__span-6-187"><span class="k">\ifx\TutorialName\TutorialEmpty</span>
+</span><span id="__span-6-188">    <span class="k">\ifblank</span><span class="nb">{</span>#1<span class="nb">}{}{</span><span class="k">\frametitle</span><span class="nb">{</span>#1<span class="nb">}}</span><span class="c">%</span>
+</span><span id="__span-6-189"><span class="k">\else</span>
+</span><span id="__span-6-190">    <span class="k">\ifblank</span><span class="nb">{</span>#1<span class="nb">}</span><span class="c">%</span>
+</span><span id="__span-6-191">    <span class="nb">{</span><span class="k">\frametitle</span><span class="nb">{</span><span class="k">\TutorialDefaultTitle</span><span class="nb">}}</span><span class="c">%</span>
+</span><span id="__span-6-192">    <span class="nb">{</span><span class="k">\frametitle</span><span class="nb">{</span><span class="k">\TutorialDefaultTitle\</span> ---<span class="k">\</span> #1<span class="nb">}}</span><span class="c">%</span>
+</span><span id="__span-6-193"><span class="k">\fi</span>
+</span><span id="__span-6-194"><span class="nb">}</span>
+</span><span id="__span-6-195">
+</span><span id="__span-6-196"><span class="k">\makeatletter</span>
+</span><span id="__span-6-197"><span class="c">% 普通帧：接管 beamer 的标题解析</span>
+</span><span id="__span-6-198"><span class="k">\def\beamer@checkframetitle</span><span class="nb">{</span><span class="c">%</span>
+</span><span id="__span-6-199"><span class="k">\@ifnextchar\bgroup</span>
+</span><span id="__span-6-200">    <span class="nb">{</span><span class="k">\beamer@inlineframetitle</span><span class="nb">}</span>
+</span><span id="__span-6-201">    <span class="nb">{</span><span class="k">\TutorialSetFrametitle</span><span class="nb">{}}</span><span class="c">%</span>
+</span><span id="__span-6-202"><span class="nb">}</span>
+</span><span id="__span-6-203"><span class="k">\def\beamer@inlineframetitle</span>#1<span class="nb">{</span><span class="c">%</span>
+</span><span id="__span-6-204"><span class="k">\@ifnextchar\bgroup</span>
+</span><span id="__span-6-205">    <span class="nb">{</span><span class="k">\TutorialSetFrametitle</span><span class="nb">{</span>#1<span class="nb">}</span><span class="k">\framesubtitle</span><span class="nb">}</span>
+</span><span id="__span-6-206">    <span class="nb">{</span><span class="k">\TutorialSetFrametitle</span><span class="nb">{</span>#1<span class="nb">}</span><span class="k">\relax</span><span class="nb">}</span><span class="c">%</span>
+</span><span id="__span-6-207"><span class="nb">}</span>
+</span><span id="__span-6-208">
+</span><span id="__span-6-209"><span class="c">% fragile 帧：主标题与主/副标题均经由 \TutorialSetFrametitle 写入 .vrb</span>
+</span><span id="__span-6-210"><span class="k">\def\beamer@verbatim@frametitle</span>#1<span class="nb">{</span><span class="c">%</span>
+</span><span id="__span-6-211"><span class="k">\@ifnextchar\bgroup</span>
+</span><span id="__span-6-212">    <span class="nb">{</span><span class="k">\beamer@verbatim@framesubtitle</span><span class="nb">{</span>#1<span class="nb">}}</span><span class="c">%</span>
+</span><span id="__span-6-213">    <span class="nb">{</span><span class="k">\@temptokena</span><span class="nb">{</span>#1<span class="nb">}</span><span class="c">%</span>
+</span><span id="__span-6-214">    <span class="k">\edef\@tempa</span><span class="nb">{</span><span class="k">\string\TutorialSetFrametitle\string</span><span class="nb">{</span><span class="k">\the\@temptokena\string</span><span class="nb">}}</span><span class="c">%</span>
+</span><span id="__span-6-215">    <span class="k">\@temptokena\expandafter</span><span class="nb">{</span><span class="k">\@tempa</span><span class="nb">}</span><span class="c">%</span>
+</span><span id="__span-6-216">    <span class="k">\immediate\write\beamer@verbatimfileout</span><span class="nb">{</span><span class="k">\the\@temptokena</span><span class="nb">}</span><span class="c">%</span>
+</span><span id="__span-6-217">    <span class="k">\beamer@verbatimreadframe</span><span class="nb">}</span><span class="c">%</span>
+</span><span id="__span-6-218"><span class="nb">}</span>
+</span><span id="__span-6-219"><span class="k">\def\beamer@verbatim@framesubtitle</span>#1#2<span class="nb">{</span><span class="c">%</span>
+</span><span id="__span-6-220"><span class="k">\@temptokena</span><span class="nb">{</span>#1<span class="nb">}</span><span class="c">%</span>
+</span><span id="__span-6-221"><span class="k">\edef\@tempa</span><span class="nb">{</span><span class="k">\string\TutorialSetFrametitle\string</span><span class="nb">{</span><span class="k">\the\@temptokena\string</span><span class="nb">}}</span><span class="c">%</span>
+</span><span id="__span-6-222"><span class="k">\@temptokena\expandafter</span><span class="nb">{</span><span class="k">\@tempa</span><span class="nb">}</span><span class="c">%</span>
+</span><span id="__span-6-223"><span class="k">\immediate\write\beamer@verbatimfileout</span><span class="nb">{</span><span class="k">\the\@temptokena</span><span class="nb">}</span><span class="c">%</span>
+</span><span id="__span-6-224"><span class="k">\@temptokena</span><span class="nb">{</span>#2<span class="nb">}</span><span class="c">%</span>
+</span><span id="__span-6-225"><span class="k">\edef\@tempa</span><span class="nb">{</span><span class="k">\string\framesubtitle\string</span><span class="nb">{</span><span class="k">\the\@temptokena\string</span><span class="nb">}}</span><span class="c">%</span>
+</span><span id="__span-6-226"><span class="k">\@temptokena\expandafter</span><span class="nb">{</span><span class="k">\@tempa</span><span class="nb">}</span><span class="c">%</span>
+</span><span id="__span-6-227"><span class="k">\immediate\write\beamer@verbatimfileout</span><span class="nb">{</span><span class="k">\the\@temptokena</span><span class="nb">}</span><span class="c">%</span>
+</span><span id="__span-6-228"><span class="k">\beamer@verbatimreadframe</span><span class="nb">}</span>
+</span><span id="__span-6-229"><span class="k">\makeatother</span>
+</span><span id="__span-6-230">
+</span><span id="__span-6-231"><span class="c">% 只记录题目名，不创建 frame；结束时清空</span>
+</span><span id="__span-6-232"><span class="k">\newenvironment</span><span class="nb">{</span>tutorial<span class="nb">}</span>[1]<span class="nb">{</span><span class="c">%</span>
+</span><span id="__span-6-233"><span class="k">\gdef\TutorialName</span><span class="nb">{</span>#1<span class="nb">}</span><span class="c">%</span>
+</span><span id="__span-6-234"><span class="nb">}{</span><span class="c">%</span>
+</span><span id="__span-6-235"><span class="k">\gdef\TutorialName</span><span class="nb">{}</span><span class="c">%</span>
+</span><span id="__span-6-236"><span class="nb">}</span>
+</span><span id="__span-6-237">
+</span><span id="__span-6-238">
+</span><span id="__span-6-239"><span class="c">% =====================================================================</span>
+</span><span id="__span-6-240"><span class="c">%  8. 杂项设置</span>
+</span><span id="__span-6-241"><span class="c">% =====================================================================</span>
+</span><span id="__span-6-242">
+</span><span id="__span-6-243"><span class="c">% 兼容 olymp 风格题解里的 \t{...}</span>
+</span><span id="__span-6-244"><span class="k">\renewcommand</span><span class="nb">{</span><span class="k">\t</span><span class="nb">}{</span><span class="k">\texttt</span><span class="nb">}</span>
+</span><span id="__span-6-245">
+</span><span id="__span-6-246"><span class="c">% 行内公式断行惩罚</span>
+</span><span id="__span-6-247"><span class="k">\binoppenalty</span>=10000
+</span><span id="__span-6-248"><span class="k">\relpenalty</span>=10000
+</span><span id="__span-6-249">
+</span><span id="__span-6-250"><span class="c">% 左右页边距</span>
+</span><span id="__span-6-251"><span class="k">\setbeamersize</span><span class="nb">{</span>text margin left=1cm, text margin right=1cm<span class="nb">}</span>
+</span><span id="__span-6-252">
+</span><span id="__span-6-253">
+</span><span id="__span-6-254"><span class="c">% =====================================================================</span>
+</span><span id="__span-6-255"><span class="c">%  9. 正文</span>
+</span><span id="__span-6-256"><span class="c">% =====================================================================</span>
+</span><span id="__span-6-257">
+</span><span id="__span-6-258"><span class="k">\begin</span><span class="nb">{</span>document<span class="nb">}</span>
+</span><span id="__span-6-259">
+</span><span id="__span-6-260"><span class="k">\gdef\TutorialName</span><span class="nb">{}</span>
+</span><span id="__span-6-261"><span class="k">\gdef\TutorialPrefix</span><span class="nb">{</span>A.<span class="k">\</span> <span class="nb">}</span>
+</span><span id="__span-6-262"><span class="k">\xdef\TutorialCurrent</span><span class="nb">{</span>A<span class="nb">}</span>
+</span><span id="__span-6-263"><span class="k">\gdef\ProblemIndex</span><span class="nb">{</span>A<span class="nb">}</span>
+</span><span id="__span-6-264"><span class="k">\TutorialNeedTargettrue</span>
+</span><span id="__span-6-265"><span class="k">\xdef\TutorialStartFrame</span><span class="nb">{</span><span class="k">\arabic</span><span class="nb">{</span>framenumber<span class="nb">}}</span><span class="c">%</span>
+</span><span id="__span-6-266">
+</span><span id="__span-6-267"><span class="k">\begin</span><span class="nb">{</span>tutorial<span class="nb">}{</span><span class="s">$</span><span class="nb">{previewTitle}}</span>
+</span><span id="__span-6-268"><span class="nb">&lt;#if statements?has_content&gt;</span>
+</span><span id="__span-6-269"><span class="nb">&lt;#assign statement </span><span class="o">=</span><span class="nb"> statements</span><span class="o">[</span><span class="m">0</span><span class="o">]</span><span class="nb">&gt;</span>
+</span><span id="__span-6-270"><span class="nb">&lt;#if statement.path??&gt;</span>
+</span><span id="__span-6-271"><span class="nv">\graphicspath</span><span class="nb">{{</span><span class="s">$</span><span class="nb">{</span>statement.path<span class="nb">}}}</span>
+</span><span id="__span-6-272"><span class="k">\import</span><span class="nb">{</span><span class="s">$</span><span class="nb">{statement.path}}{.</span><span class="o">/</span><span class="s">$</span><span class="nb">{</span>statement.file<span class="nb">}}</span>
+</span><span id="__span-6-273">&lt;#else&gt;
+</span><span id="__span-6-274"><span class="k">\input</span><span class="nb">{</span><span class="s">$</span><span class="nb">{statement.file}}</span>
+</span><span id="__span-6-275"><span class="nb">&lt;</span><span class="o">/</span><span class="nb">#if&gt;</span>
+</span><span id="__span-6-276"><span class="nb">&lt;</span><span class="o">/</span><span class="nb">#if&gt;</span>
+</span><span id="__span-6-277"><span class="nv">\end</span><span class="nb">{tutorial}</span>
+</span><span id="__span-6-278">
+</span><span id="__span-6-279"><span class="c">% ---- 清理尾部状态 ----</span>
+</span><span id="__span-6-280"><span class="nv">\gdef\TutorialName</span><span class="nb">{}</span>
+</span><span id="__span-6-281"><span class="nv">\gdef\TutorialPrefix</span><span class="nb">{}</span>
+</span><span id="__span-6-282"><span class="nv">\gdef\ProblemIndex</span><span class="nb">{}</span>
+</span><span id="__span-6-283"><span class="nv">\gdef\TutorialCurrent</span><span class="nb">{}</span>
+</span><span id="__span-6-284"><span class="nv">\TutorialNeedTargetfalse</span>
+</span><span id="__span-6-285">
+</span><span id="__span-6-286"><span class="nv">\end</span><span class="nb">{document}</span>
+</span></code></pre></div></td></tr></table></div>
+</details>
+<h3 id="_11">样式使用方法</h3>
+<h4 id="1-tutorial">1. 在 <code>Tutorial</code> 栏中编写正文</h4>
+<p>这份模板里的 <code>tutorial</code> 环境只负责记录题目名，<strong>不会自动创建 <code>frame</code></strong>，因此需要在 <code>Tutorial</code> 文本框中自行用 <code>\begin{frame} ... \end{frame}</code> 切分页面。</p>
+<p>模板接管了 Beamer 的帧标题解析。单题预览时默认以 <code>A</code> 作为占位题号，题目名自动取 Polygon 传入的 <code>problem.name</code>（未取到时回退为「题目」），并自动为每页拼上帧标题：</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-7-1"><span class="c">% 不写标题 -&gt; 自动显示 &quot;A. 题目名&quot;（开启 showTutorialPage 时为 &quot;A. 题目名 I&quot;）</span>
+</span><span id="__span-7-2"><span class="k">\begin</span><span class="nb">{</span>frame<span class="nb">}</span>
+</span><span id="__span-7-3">  ...
+</span><span id="__span-7-4"><span class="k">\end</span><span class="nb">{</span>frame<span class="nb">}</span>
+</span><span id="__span-7-5">
+</span><span id="__span-7-6"><span class="c">% 带标题 -&gt; 自动显示 &quot;A. 题目名 --- 做法&quot;</span>
+</span><span id="__span-7-7"><span class="k">\begin</span><span class="nb">{</span>frame<span class="nb">}{</span>做法<span class="nb">}</span>
+</span><span id="__span-7-8">  ...
+</span><span id="__span-7-9"><span class="k">\end</span><span class="nb">{</span>frame<span class="nb">}</span>
+</span><span id="__span-7-10">
+</span><span id="__span-7-11"><span class="c">% 包含 verbatim / 代码块的 fragile 帧同样支持自动标题</span>
+</span><span id="__span-7-12"><span class="k">\begin</span><span class="nb">{</span>frame<span class="nb">}</span>[fragile]<span class="nb">{</span>参考代码<span class="nb">}</span>
+</span><span id="__span-7-13">  ...
+</span><span id="__span-7-14"><span class="k">\end</span><span class="nb">{</span>frame<span class="nb">}</span>
+</span></code></pre></div></td></tr></table></div>
+<p>此外，模板兼容了 <code>olymp</code> 风格的 <code>\t{...}</code>（等价于 <code>\texttt{...}</code>）；如果需要在正文中读取当前题号，可以直接使用 <code>\ProblemIndex</code>（单题预览时为 <code>A</code>）。</p>
+<h4 id="2">2. 配置与样式自定义</h4>
+<ul>
+<li><strong>罗马页码开关</strong>（第 1 节）：将 <code>showTutorialPage</code> 设为 <code>true</code>，会在默认帧标题末尾追加本题内的罗马数字页码（如 <code>A. 题目名 I</code>、<code>A. 题目名 II</code>），默认为 <code>false</code>。</li>
+<li><strong>顶部导航条</strong>（第 6 节）：单题预览时固定在页面顶部显示单个高亮占位题号 <code>A</code>，方便提前查看导航条与正文的排版效果，不生成封面页。</li>
+<li><strong>自定义配色</strong>（第 5.2 节）：默认使用 <code>Madrid</code> 主题配色。第 5.2 节列出了全局主色、帧标题、导航条、页脚以及三种 <code>block</code> 的配色指令，想改哪一项直接取消对应行注释即可。</li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title">与单题题面预览共用 <code>statements.ftl</code></p>
+<p>由于单题题解预览复用题目的 <code>statements.ftl</code>，替换为这份 Beamer 模板后，在单题页面预览<strong>题面</strong> PDF 时也会套用它。平时预览题面或提交最终版本时，记得将题目的 <code>statements.ftl</code> 换回题面模板。</p>
+</div>
 
 
 
