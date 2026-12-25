@@ -52,12 +52,12 @@ nav:
     - KMP: notes/string/kmp.md
     - Z 函数: notes/string/exkmp.md
     - 后缀自动机: notes/string/sam.md
-  - Win32:
-    - 简介: notes/Win32/index.md
-    - 前置知识: notes/Win32/0.md
-    - 入门: notes/Win32/1.md
-    - 编码约定: notes/Win32/2.md
-    - 杂项: notes/Win32/misc.md
+  # - Win32:
+  #   - 简介: notes/Win32/index.md
+  #   - 前置知识: notes/Win32/0.md
+  #   - 入门: notes/Win32/1.md
+  #   - 编码约定: notes/Win32/2.md
+  #   - 杂项: notes/Win32/misc.md
   - 杂项:
     - 文件 IO: notes/misc/1.md
     - 黑科技: notes/misc/2.md
@@ -72,6 +72,11 @@ nav:
     - Splay 的 Finger-Search 优化启发式合并: cymrain07/2.md
     - 多项式公式总结: cymrain07/3.md
     - 二逼平衡树的各种神奇的数据结构的时空及代码长度: cymrain07/4.md
+  - 出题:
+    - Polygon:
+      - 简介: problem/polygon/index.md
+      - 基本信息: problem/polygon/general.md
+      - 题面: problem/polygon/statement.md
   - 魔方:
     - Roux:
       - CMLL: cube/roux/cmll.md

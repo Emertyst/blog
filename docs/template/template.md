@@ -46,6 +46,20 @@ for (int i = 1, l = 0, r = 0; i < n; ++i) {
 z[0] = n;
 ```
 
+### 周期
+
+- $t$ 是 $s$ 的 border，当且仅当 $|s| - |t|$ 是 |s| 的周期。
+
+#### 最后一个周期可以不完整
+
+- kmp: $n - \pi(n - 1)$。
+- z 函数: 如果 $i + z(i) = n$，则 $i$ 为周期，从小到大枚举 $i$ 即可。
+
+#### 最后一个周期必须完整
+
+- kmp: 不断跳 border 直到 $n - \pi(x)$ 是 $n$ 的因数。
+- z 函数: 如果 $i + z(i) = n$，则 $i$ 为周期，枚举 $n$ 的因数即可。
+
 ### AC 自动机
 
 ```cpp
@@ -112,6 +126,50 @@ public:
 ```
 
 若文本串长度为 $n$，模式串总长度为 $m$，则模式串的长度种数为 $O(\sqrt m)$，对于每一种长度，对应在文本串中只有 $O(n)$ 个位置，因此暴力遍历的复杂度为 $O(n \sqrt m)$。
+
+### Manacher
+
+```cpp
+for (int i = 0, l = 0, r = -1; i < n; ++i) {
+    d1[i] = i > r ? 1 : min(d1[l + r - i], r - i + 1);
+    while (i - d1[i] >= 0 && i + d1[i] < n && s[i - d1[i]] == s[i + d1[i]])
+        ++d1[i];
+    if (i + d1[i] - 1 > r)
+        l = i - d1[i] + 1, r = i + d1[i] - 1;
+}
+for (int i = 1, l = 0, r = -1; i < n; ++i) {
+    d2[i] = i > r ? 0 : min(d2[l + r - i + 1], r - i + 1);
+    while (i - d2[i] > 0 && i + d2[i] < n && s[i - d2[i] - 1] == s[i + d2[i]])
+        ++d2[i];
+    if (i + d2[i] - 1 > r)
+        l = i - d2[i], r = i + d2[i] - 1;
+}
+```
+
+### 回文自动机
+
+```cpp
+class PAM {
+private:
+    int lst, tot, len[N], fail[N], son[N][C];
+    string s;
+
+public:
+    void clear() { lst = tot = 1, len[1] = -1, fail[0] = 1; }
+    int find(int x, int i) {
+        while (s[i] != s[i - len[x] - 1])
+            x = fail[x];
+        return x;
+    }
+    void insert(char c) {
+        s.push_back(c);
+        lst = find(lst, s.length() - 1);
+        if (!son[lst][c - 'a'])
+            fail[++tot] = son[find(fail[lst], s.length() - 1)][c - 'a'], len[tot] = len[lst] + 2, son[lst][c - 'a'] = tot;
+        lst = son[lst][c - 'a'];
+    }
+};
+```
 
 ### 后缀数组
 
@@ -201,50 +259,6 @@ public:
     void init() {
         for (int i = 2; i <= tot; ++i)
             edg[lnk[i]].push_back(i);
-    }
-};
-```
-
-### Manacher
-
-```cpp
-for (int i = 0, l = 0, r = -1; i < n; ++i) {
-    d1[i] = i > r ? 1 : min(d1[l + r - i], r - i + 1);
-    while (i - d1[i] >= 0 && i + d1[i] < n && s[i - d1[i]] == s[i + d1[i]])
-        ++d1[i];
-    if (i + d1[i] - 1 > r)
-        l = i - d1[i] + 1, r = i + d1[i] - 1;
-}
-for (int i = 1, l = 0, r = -1; i < n; ++i) {
-    d2[i] = i > r ? 0 : min(d2[l + r - i + 1], r - i + 1);
-    while (i - d2[i] > 0 && i + d2[i] < n && s[i - d2[i] - 1] == s[i + d2[i]])
-        ++d2[i];
-    if (i + d2[i] - 1 > r)
-        l = i - d2[i], r = i + d2[i] - 1;
-}
-```
-
-### 回文自动机
-
-```cpp
-class PAM {
-private:
-    int lst, tot, len[N], fail[N], son[N][C];
-    string s;
-
-public:
-    void clear() { lst = tot = 1, len[1] = -1, fail[0] = 1; }
-    int find(int x, int i) {
-        while (s[i] != s[i - len[x] - 1])
-            x = fail[x];
-        return x;
-    }
-    void insert(char c) {
-        s.push_back(c);
-        lst = find(lst, s.length() - 1);
-        if (!son[lst][c - 'a'])
-            fail[++tot] = son[find(fail[lst], s.length() - 1)][c - 'a'], len[tot] = len[lst] + 2, son[lst][c - 'a'] = tot;
-        lst = son[lst][c - 'a'];
     }
 };
 ```
@@ -427,6 +441,36 @@ public:
     void update(int x, int val) { splay(x), num[x] = val, pushUp(x); }
     int query(int x) { return makeRoot(x), splay(x), sum1[x]; }
 };
+```
+
+### cdq 分治优化 dp
+
+```cpp
+void solve(int l, int r) {
+    if (l == r) {
+        // 此处 f[l] 为三维偏序的求 max 结果，利用 f[l] 计算实际 dp 值 g[l]，再利用 g[l] 更新 f[l]
+        f[l] = max(f[l], g[l]);
+        return;
+    }
+    int mid = (l + r) >> 1;
+    solve(l, mid);
+    vector<pii> a, b;
+    int mn = oo, mx = -oo;
+    for (int i = l; i <= mid; ++i)
+        a.emplace_back(x[i], y[i], i), mn = min(mn, y[i]), mx = max(mx, y[i]);
+    for (int i = mid + 1; i <= r; ++i)
+        b.emplace_back(x[i], y[i], i), mn = min(mn, y[i]), mx = max(mx, y[i]);
+
+    sort(a.begin(), a.end()), sort(b.begin(), b.end());
+
+    fwt.init(mx - mn + 1);
+    for (int i = mid + 1, j = l; i <= r; ++i) {
+        while (j <= mid && get<0>(a[j - l]) <= get<0>(b[i - mid - 1]))
+            fwt.update(get<1>(a[j - l]) - mn + 1, f[get<2>(a[j - l])]), ++j;
+        f[get<2>(b[i - mid - 1])] = max(f[get<2>(b[i - mid - 1])], fwt.query(get<1>(b[i - mid - 1]) - mn + 1));
+    }
+    solve(mid + 1, r);
+}
 ```
 
 ## 图论
@@ -637,17 +681,18 @@ ll solve() {
 
 ### 费用流
 
+#### SPFA
+
 ```cpp
 namespace Graph {
 int s, t, cst, tot = 1;
 int dis[N], cur[N], head[N];
 int c[M * 2], w[M * 2], to[M * 2], nxt[M * 2];
 bool vis[N];
-queue<int> q;
 bool spfa() {
-    memcpy(cur, head, sizeof(cur));
+    queue<int> q;
     for (int i = 1; i <= n; ++i)
-        dis[i] = oo;
+        dis[i] = oo, cur[i] = head[i];
     for (dis[s] = 0, q.emplace(s); !q.empty(); vis[q.front()] = false, q.pop())
         for (int e = head[q.front()]; e; e = nxt[e])
             if (w[e] && dis[to[e]] > dis[q.front()] + c[e]) {
@@ -685,26 +730,79 @@ pii solve() {
 } // namespace Graph
 ```
 
-## 数学
-
-### 线性筛
+#### 原始对偶
 
 ```cpp
-void sieve() {
-    phi[1] = 1;
-    for (int i = 2; i <= N; ++i) {
-        if (!notPrm[i])
-            prm[++cnt] = i, phi[i] = i - 1;
-        for (int j = 1; j <= cnt && i * prm[j] <= N; ++j) {
-            notPrm[i * prm[j]] = true, phi[i * prm[j]] = phi[i] * phi[prm[j]];
-            if (i % prm[j] == 0) {
-                phi[i * prm[j]] = phi[i] * prm[j];
-                break;
+namespace Graph {
+int s, t, cst, tot = 1;
+int dis[N], cur[N], head[N];
+int c[M * 2], h[M * 2], w[M * 2], to[M * 2], nxt[M * 2];
+bool vis[N];
+void spfa() {
+    queue<int> q;
+    for (int i = 1; i <= n; ++i)
+        dis[i] = oo, vis[i] = false;
+    for (dis[s] = 0, q.emplace(s); !q.empty(); vis[q.front()] = false, q.pop())
+        for (int e = head[q.front()]; e; e = nxt[e])
+            if (w[e] && dis[to[e]] > dis[q.front()] + h[e]) {
+                dis[to[e]] = dis[q.front()] + h[e];
+                if (!vis[to[e]])
+                    q.emplace(to[e]), vis[to[e]] = true;
             }
-        }
-    }
 }
+bool dijk() {
+    priority_queue<pii, vector<pii>, greater<pii>> q;
+    for (int i = 1; i <= n; ++i)
+        dis[i] = oo, vis[i] = false, cur[i] = head[i];
+    for (dis[s] = 0, q.emplace(0, s); !q.empty();) {
+        int u = q.top().second;
+        q.pop();
+        if (vis[u])
+            continue;
+        for (int e = head[u]; e; e = nxt[e])
+            if (w[e] && dis[to[e]] > dis[u] + h[e]) {
+                dis[to[e]] = dis[u] + h[e];
+                if (!vis[to[e]])
+                    q.emplace(dis[to[e]], to[e]);
+            }
+    }
+    return dis[t] < oo;
+}
+void update() {
+    for (int i = 1; i <= n; ++i)
+        for (int e = head[i]; e; e = nxt[e])
+            h[e] += dis[i] - dis[to[e]];
+}
+int dfs(int x, int flow) {
+    if (x == t)
+        return flow;
+    vis[x] = true;
+    int now = flow;
+    for (int &e = cur[x]; e; e = nxt[e])
+        if (w[e] && !vis[to[e]] && dis[to[e]] == dis[x] + h[e]) {
+            int f = dfs(to[e], min(w[e], now));
+            w[e] -= f, w[e ^ 1] += f, now -= f, cst += f * c[e];
+            if (!now)
+                break;
+        }
+    return vis[x] = false, flow - now;
+}
+void addEdge(int u, int v, int x, int y) {
+    ++tot, c[tot] = h[tot] = y, w[tot] = x, to[tot] = v, nxt[tot] = head[u], head[u] = tot;
+    ++tot, c[tot] = h[tot] = -y, w[tot] = 0, to[tot] = u, nxt[tot] = head[v], head[v] = tot;
+}
+pii solve() {
+    spfa(), update();
+    cst = 0;
+    int ans = 0;
+    while (dijk())
+        ans += dfs(s, oo), update();
+    return pii(ans, cst);
+}
+} // namespace Graph
 ```
+
+## 数学
 
 ### $O(n^2)$ gcd
 
@@ -745,6 +843,22 @@ int inv(int a) {
 }
 ```
 
+如果不需要判断有无逆元：
+
+```cpp
+int dec(int a, int b) { return a < b ? a - b + mod : a - b; }
+int mul(int a, int b) { return 1ll * a * b % mod; }
+void exgcd(int a, int b, int &x, int &y) {
+    if (!b)
+        return x = 1, y = 0, void();
+    exgcd(b, a % b, y, x), y = dec(y, mul(x, a / b));
+}
+int inv(int a) {
+    int x, y;
+    return exgcd(a, mod, x, y), x;
+}
+```
+
 ### CRT
 
 #### CRT
@@ -757,6 +871,8 @@ for (int i = 1; i <= n; ++i)
 ```
 
 #### EXCRT
+
+合并两个方程：
 
 ```cpp
 pii excrt(pii a, pii b) {
@@ -889,21 +1005,8 @@ public:
 class Poly : public vector<int> {
 private:
     static const int LG = 21, N = 1 << LG, G = 3, MOD = 998244353;
-    struct Init {
-    public:
-        int w[N], rev[N];
-        Init() {
-            int u = power(G, (MOD - 1) >> LG);
-            w[N >> 1] = 1;
-            for (int i = (N >> 1) + 1; i < N; ++i)
-                w[i] = mul(w[i - 1], u);
-            for (int i = (N >> 1) - 1; i; --i)
-                w[i] = w[i << 1];
-            for (int i = 1; i < N; ++i)
-                rev[i] = (rev[i >> 1] >> 1) | ((i & 1) << (LG - 1));
-        }
-    };
-    static inline const Init init;
+    static inline int w[N], rev[N];
+
     static int inc(int a, int b) { return a + b >= MOD ? a + b - MOD : a + b; }
     static int dec(int a, int b) { return a < b ? a - b + MOD : a - b; }
     static int mul(int a, int b) { return 1ll * a * b % MOD; }
@@ -914,28 +1017,43 @@ private:
                 ans = mul(ans, a);
         return ans;
     }
-    static int len(int n) { return 32 - __builtin_clz(n - 1); }
-    static void ntt(Poly &a, int lg, bool inv) {
+
+    static int len(int n) { return n > 1 ? 32 - __builtin_clz(n - 1) : 0; }
+    static void init() {
+        int u = power(G, (MOD - 1) >> LG);
+        w[N >> 1] = 1;
+        for (int i = (N >> 1) + 1; i < N; ++i)
+            w[i] = mul(w[i - 1], u);
+        for (int i = (N >> 1) - 1; i; --i)
+            w[i] = w[i << 1];
+        for (int i = 1; i < N; ++i)
+            rev[i] = (rev[i >> 1] >> 1) | ((i & 1) << (LG - 1));
+    }
+    void ntt(int lg, bool inv) {
+        if (!w[1])
+            init();
         int n = 1 << lg;
+        resize(n, 0);
+        int *a = data();
         for (int i = 1; i < n; ++i)
-            if (i < (init.rev[i] >> (LG - lg)))
-                std::swap(a[i], a[init.rev[i] >> (LG - lg)]);
+            if (i < (rev[i] >> (LG - lg)))
+                std::swap(a[i], a[rev[i] >> (LG - lg)]);
         for (int l = 1; l < n; l <<= 1)
             for (int i = 0; i < n; i += (l << 1))
                 for (int j = i; j < i + l; ++j) {
-                    int tmp1 = a[j], tmp2 = mul(init.w[l + j - i], a[j + l]);
+                    int tmp1 = a[j], tmp2 = mul(w[l + j - i], a[j + l]);
                     a[j] = inc(tmp1, tmp2), a[j + l] = dec(tmp1, tmp2);
                 }
         if (inv) {
-            reverse(a.begin() + 1, a.end());
+            reverse(begin() + 1, end());
             for (int i = 0, v = power(n, MOD - 2); i < n; ++i)
                 a[i] = mul(a[i], v);
         }
     }
 
 public:
-    Poly(int x = 0) { assign(x, 0); }
-    Poly(const vector<int> &x) { assign(x.begin(), x.end()); }
+    using vector<int>::vector;
+
     friend istream &operator>>(istream &in, Poly &a) {
         for (int &i : a)
             in >> i;
@@ -949,11 +1067,10 @@ public:
 
     Poly &operator*=(Poly a) {
         int n = size(), m = a.size(), lg = len(n + m - 1);
-        resize(1 << lg, 0), a.resize(1 << lg, 0);
-        ntt(*this, lg, false), ntt(a, lg, false);
+        ntt(lg, false), a.ntt(lg, false);
         for (int i = 0; i < (1 << lg); ++i)
             at(i) = mul(at(i), a[i]);
-        ntt(*this, lg, true);
+        ntt(lg, true);
         resize(n + m - 1);
         return *this;
     }
@@ -1349,14 +1466,6 @@ ll mul(ll a, ll b, ll mod) {
     ull c = (ld)a / mod * b + 0.5L, ans = (ull)a * b - c * mod;
     return ans < mod ? ans : ans + mod;
 }
-```
-
-### 离散化
-
-```cpp
-sort(num.begin(), num.end());
-num.erase(unique(num.begin(), num.end()), num.end());
-int find(int x) { return lower_bound(num.begin(), num.end(), x) - num.begin() + 1; }
 ```
 
 ### 可变参数
